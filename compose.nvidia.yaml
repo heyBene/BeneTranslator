@@ -1,0 +1,17 @@
+# Compose 2.24.4+ with NVIDIA Container Toolkit and CDI
+services:
+  mt:
+    environment:
+      CUDA_CACHE_PATH: /cuda-cache
+      CUDA_CACHE_MAXSIZE: "1073741824"
+    volumes:
+      - ./models/cuda-cache:/cuda-cache
+    devices: !override
+      - "nvidia.com/gpu=${GPU_ID:-0}"
+    group_add: !reset []
+  speech:
+    build:
+      args:
+        GPU_BACKEND: cuda12
+        UBUNTU_MIRROR: ${UBUNTU_MIRROR:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}

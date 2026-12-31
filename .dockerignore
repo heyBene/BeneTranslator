@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!worker.py
+!common.py
+!speakers.py
+!web/
+web/*
+!web/*.js
+!web/index.html
+!web/style.css
+!web/license.txt

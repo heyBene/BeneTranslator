@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>BeneTranslator · 中英实时互译</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12"/><path d="M10 18v5m5-11v16m5-20v24m5-18v12m5-9v5" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>BeneTranslator</div>
+    <div class="zoom" role="group" aria-label="时间轴缩放">
+      <button id="out" title="缩小时间轴" aria-label="缩小时间轴">−</button>
+      <button id="auto" title="自动适应翻译延迟" aria-label="自动缩放" aria-pressed="true">自动</button>
+      <button id="in" title="放大时间轴" aria-label="放大时间轴">+</button>
+    </div>
+    <div class="tools">
+      <span class="status"><i></i><span id="status">未开始</span></span>
+      <button id="stop" hidden><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="3"/></svg><span>结束</span></button>
+      <button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <canvas id="art" aria-hidden="true"></canvas>
+      <div class="intro">
+        <div class="pair">中文 <svg viewBox="0 0 28 20"><path d="M2 6h23l-5-5M26 14H3l5 5"/></svg> English</div>
+        <h1>会议实时互译</h1>
+        <p id="hint" role="status">启动后自动识别发言语言，实时显示双语字幕</p>
+        <a id="download" hidden download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载会议记录 · TXT</a>
+        <form id="launch">
+          <input id="code" type="password" autocomplete="current-password" placeholder="输入会议访问码" aria-label="会议访问码" hidden>
+          <button id="start"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.4 5.6a9 9 0 1 0 11.2 0"/></svg><span>开始翻译</span></button>
+        </form>
+        <div class="voice-settings">
+          <label class="distinguish"><input id="voices" type="checkbox" checked><span></span>区分说话人</label>
+          <label class="count">参会人数<input form="launch" id="participants" type="number" min="1" max="8" step="1" inputmode="numeric" placeholder="自动" title="1–8 人，留空自动判断。人数是发言人标签上限。"></label>
+        </div>
+      </div>
+      <footer><a href="/license.txt" target="_blank">模型许可</a></footer>
+    </section>
+    <section id="stage" hidden>
+      <canvas id="rail" aria-hidden="true"></canvas>
+      <div id="captions" role="log" aria-label="双语字幕" aria-live="off"></div>
+      <div id="listening">正在聆听…</div>
+      <div class="readout"><time>00:00</time><span id="direction">中文 ⇄ English</span></div>
+      <button id="follow" hidden>↓ 回到实时</button>
+    </section>
+  </main>
+  <dialog id="rename">
+    <form method="dialog">
+      <label for="person">发言人 <b></b></label>
+      <input id="person" maxlength="24" autocomplete="off" placeholder="输入名字，留空恢复匿名">
+      <div><button value="cancel" type="button">取消</button><button value="save">保存</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

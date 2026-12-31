@@ -1,0 +1,29 @@
+x-service: &service
+  image: benetranslator-oss:local
+  restart: always
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  volumes:
+    - ./models/mt.gguf:/app/mt.gguf:ro
+    - ./models/asr:/app/asr:ro
+    - ./models/bin:/app/bin:ro
+services:
+  mt:
+    <<: *service
+    devices: ["/dev/dri:/dev/dri"]
+    group_add: ["${RENDER_GID:-0}"]
+    environment:
+      XDG_CACHE_HOME: /tmp/cache
+    command: ["/app/bin/llama-server", "-m", "mt.gguf", "--host", "0.0.0.0", "--port", "8080", "-ngl", "99", "-np", "1", "-c", "2048", "--no-webui", "--log-disable"]
+  speech:
+    <<: *service
+    build: .
+    ports: ["127.0.0.1:8765:8765"]
+    depends_on: [mt]
+    environment:
+      ORIGIN: ${ORIGIN:?set HTTPS origin}
+      STREAM_KEY: ${STREAM_KEY:?generate key}
+      ACCESS_HASH: ${ACCESS_HASH:?set access code hash}
+      LLAMA: http://mt:8080
+      SPEAKER_MODEL: /app/asr/speaker.onnx

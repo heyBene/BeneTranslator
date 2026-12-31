@@ -1,0 +1,12 @@
+{
+  "name": "bene-translator",
+  "private": true,
+  "scripts": {
+    "test": "node tests/layout.mjs && node tests/timeline.mjs && node tests/speakers.mjs",
+    "test:home": "node tests/browser.mjs",
+    "test:live": "node tests/browser.mjs live"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
